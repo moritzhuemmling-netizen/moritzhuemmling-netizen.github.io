@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de" data-welt="papier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyoBox · Moritz Hümmling</title>
+<meta name="description" content="Der eigene Muskel als Controller. Eine Holzbox, die Muskelsignale misst und damit ein Spiel steuert. Ein Projekt von Moritz Hümmling.">
+<meta name="author" content="Moritz Hümmling">
+
+<link rel="canonical" href="https://moritzhuemmling-netizen.github.io/projekte/myobox.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Moritz Hümmling">
+<meta property="og:title" content="MyoBox · Moritz Hümmling">
+<meta property="og:description" content="Der eigene Muskel als Controller. Eine Holzbox, die Muskelsignale misst und damit ein Spiel steuert. Ein Projekt von Moritz Hümmling.">
+<meta property="og:url" content="https://moritzhuemmling-netizen.github.io/projekte/myobox.html">
+<meta property="og:image" content="https://moritzhuemmling-netizen.github.io/assets/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f0ea">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261204zh">
+<script>document.documentElement.classList.add('js')</script>
+
+<script src="../assets/js/main.js?v=20261204zh" defer></script>
+<script src="../assets/js/myo3d.js?v=20261204zh" defer></script>
+
+
+
+
+
+</head>
+<body class="projektseite">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf" data-kopf>
+  <div class="kapsel">
+    <a class="marke" href="../index.html" aria-label="Moritz Hümmling, Startseite"><span class="marke-zeichen" aria-hidden="true">MH</span><span class="marke-name">Moritz Hümmling</span></a>
+    <nav class="nav" aria-label="Hauptnavigation" data-nav>
+      <span class="nav-feld" aria-hidden="true"></span>
+      <a href="../index.html#arbeiten" aria-current="page">Projekte</a><a href="../index.html#ueber">Über mich</a><a href="../index.html#kontakt">Kontakt</a>
+    </nav>
+    <span class="kopf-zeit mono" title="Ortszeit Regensburg"><span class="punkt" aria-hidden="true"></span><span data-uhr>--:--</span><span class="kopf-ort">Regensburg</span></span>
+    <button type="button" class="menue-knopf" data-menue aria-expanded="false" aria-controls="menue"><span class="menue-auf">Menü</span><span class="menue-zu">Schließen</span></button>
+  </div>
+</header>
+<div class="menue" id="menue" data-menue-panel>
+  <ul class="menue-liste"><li style="--i: 0"><a href="../index.html#arbeiten" data-menue-link><span class="mono grau">01</span>Projekte</a></li><li style="--i: 1"><a href="../index.html#ueber" data-menue-link><span class="mono grau">02</span>Über mich</a></li><li style="--i: 2"><a href="../index.html#kontakt" data-menue-link><span class="mono grau">03</span>Kontakt</a></li></ul>
+  <div class="menue-fuss">
+    <a href="mailto:moritzhuemmling@icloud.com">moritzhuemmling@icloud.com</a>
+    <span class="mono grau">Regensburg · <span data-uhr>--:--</span></span>
+  </div>
+</div>
+<main id="inhalt">
+
+<article class="projekt">
+  <header class="p-kopf raster">
+    <p class="p-zurueck"><a href="../index.html#arbeiten">← Alle Projekte</a><span class="grau">05 / 07</span></p>
+    <h1 data-woerter>MyoBox</h1>
+    <p class="p-kicker" data-einblenden>Der eigene Muskel als Controller.</p>
+    <dl class="p-fakten" data-einblenden><div><dt class='grau'>Kontext</dt><dd>Eigenes Projekt</dd></div><div><dt class='grau'>Jahr</dt><dd>2026</dd></div></dl>
+  </header>
+  
+<figure class="b-3d p-hero-3d">
+  <div class="d3-buehne" data-myo3d>
+    <canvas role="img" aria-label="Interaktives 3D-Modell der MyoBox, mit Maus oder Finger drehbar"></canvas>
+    <span class="d3-laden grau" aria-hidden="true">3D-Modell lädt …</span>
+    <span class="d3-hinweis" aria-hidden="true">Ziehen zum Drehen</span>
+    <button type="button" class="d3-spannen" data-spannen hidden><span class="d3-spannen-punkt"></span>Gedrückt halten = Muskel anspannen</button>
+  </div>
+  <figcaption class="d3-leiste">
+    <span class="d3-modi" role="group" aria-label="Ansicht wählen"><button type="button" data-modus="ganz" aria-pressed="true">Ganz</button><button type="button" data-modus="anlegen" aria-pressed="false">Anlegen</button><button type="button" data-modus="aufbau" aria-pressed="false">Aufbau</button><button type="button" data-modus="innen" aria-pressed="false">Innenleben</button><button type="button" data-modus="spielen" aria-pressed="false">Spielen</button></span>
+    <span class="grau">Das Modell aus der Präsentation zum Drehen, Aufbauen und Ausprobieren.</span>
+  </figcaption>
+</figure>
+  
+  
+  
+<section class="b-text raster" data-einblenden>
+  <h2 class="grau">Idee</h2>
+  <div class="b-body"><p>Die MyoBox macht Muskelanspannung zum Spiel. Der eigene Muskel ist der Controller.</p></div>
+</section>
+<section class="b-text raster" data-einblenden>
+  <h2 class="grau">Prinzip</h2>
+  <div class="b-body"><p>Drei Elektroden am Unterarm messen die Anspannung. Je fester, desto höher fliegt der Flieger. Das läuft im Browser, ohne App und ohne Internet.</p></div>
+</section>
+<section class="b-text raster" data-einblenden>
+  <h2 class="grau">Aufbau</h2>
+  <div class="b-body"><p>Acht Lagen Holz, dazwischen Akku, Sensor und ESP32. Oben ein Schlitz fürs Smartphone.</p></div>
+</section><div class="b-paar raster"><figure class="fig " style="--r: 1.3333" data-einblenden><a class="zoom bild-box" href="../assets/img/myo-explosion-1400.webp" data-lb data-cap="Rendering: Gehäuse-Prototyp in Explosionsdarstellung" aria-label="Bild vergrößern"><img src="../assets/img/myo-explosion-1400.webp" srcset="../assets/img/myo-explosion-640.webp 640w, ../assets/img/myo-explosion-1280.webp 1280w, ../assets/img/myo-explosion-1400.webp 1400w" sizes="(min-width: 760px) 50vw, 100vw" width="1400" height="1050" alt="Rendering: Gehäuse-Prototyp in Explosionsdarstellung" loading="lazy" decoding="async"></a></figure><figure class="fig " style="--r: 1.3333" data-einblenden><a class="zoom bild-box" href="../assets/img/myo-innen-1400.webp" data-lb data-cap="Rendering: Innenleben mit Platine, Akku und Halterungen" aria-label="Bild vergrößern"><img src="../assets/img/myo-innen-1400.webp" srcset="../assets/img/myo-innen-640.webp 640w, ../assets/img/myo-innen-1280.webp 1280w, ../assets/img/myo-innen-1400.webp 1400w" sizes="(min-width: 760px) 50vw, 100vw" width="1400" height="1050" alt="Rendering: Innenleben mit Platine, Akku und Halterungen" loading="lazy" decoding="async"></a></figure></div><p class="b-cap grau">Gehäuse-Prototyp und Innenleben.</p>
+  <nav class="p-weiter" aria-label="Nächstes Projekt">
+    <a href="bedrohliche-geborgenheit.html">
+      <span class="p-weiter-text"><span class="grau">Nächstes Projekt · 06</span><span class="p-weiter-titel">Bedrohliche Geborgenheit<span class="p-weiter-pfeil" aria-hidden="true">→</span></span><span class="p-weiter-meta">Objekt, 2026</span></span>
+      <span class="p-weiter-bild"><img src="../assets/img/kachel-bedrohliche-geborgenheit-1280.webp" srcset="../assets/img/kachel-bedrohliche-geborgenheit-640.webp 640w, ../assets/img/kachel-bedrohliche-geborgenheit-1280.webp 1280w, ../assets/img/kachel-bedrohliche-geborgenheit-1920.webp 1920w, ../assets/img/kachel-bedrohliche-geborgenheit-2000.webp 2000w" sizes="(min-width: 760px) 34vw, 100vw" width="2000" height="2500" alt="" loading="lazy" decoding="async"></span>
+    </a>
+  </nav>
+</article>
+</main>
+<footer class="fuss raster">
+  <p class="fuss-copy">© 2026 Moritz Hümmling</p>
+  <p class="fuss-a"><a href="../impressum.html">Impressum</a></p>
+  <p class="fuss-b"><a href="../datenschutz.html">Datenschutz</a></p>
+  <p class="fuss-c"><a href="#inhalt">Nach oben ↑</a></p>
+</footer>
+<dialog class="lb" data-lb-dialog aria-label="Bildansicht">
+  <figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>
+  <p class="lb-zaehler" data-lb-zaehler></p>
+  <button class="lb-btn lb-zu" data-lb-zu aria-label="Schließen">Schließen</button>
+  <button class="lb-btn lb-zurueck" data-lb-zurueck aria-label="Vorheriges Bild">←</button>
+  <button class="lb-btn lb-vor" data-lb-vor aria-label="Nächstes Bild">→</button>
+</dialog>
+</body>
+</html>
