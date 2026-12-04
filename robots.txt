@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moritzhuemmling-netizen.github.io/sitemap.xml
+Sitemap: https://moritzhuemmling.de/sitemap.xml
