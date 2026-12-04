@@ -908,16 +908,16 @@ body::after { display: none; }
    ========================================================================== */
 @media (max-width: 760px) {
   :root { --abstand: 96px; }
-  /* Kurz zu mir: Foto als ruhige Kachel statt halb unter der Projekt-Bühne */
-  .ich { padding-top: 88px; padding-bottom: 12px; }
-  .ich-text { padding-bottom: 28px; }
+  /* Kurz zu mir: wie am großen Bildschirm taucht das Foto beim Scrollen hinter der Projekt-Bühne auf */
+  .ich { padding-top: 88px; padding-bottom: 0; }
+  .ich-text { padding-bottom: 20px; }
   .ich-satz { font-size: clamp(26px, 7.6vw, 34px); }
   .ich-mehr { margin-top: 22px; }
-  .ich-bild { grid-column: 1 / -1; aspect-ratio: 1 / .92; overflow: hidden; border-radius: 18px; background: radial-gradient(60% 55% at 50% 38%, var(--licht), transparent 75%), var(--flaeche); }
-  .ich-bild::before { display: none; }
-  .ich-bild img { left: 50%; top: auto; bottom: 0; width: 76%; transform: translateX(-50%) !important; will-change: auto; }
+  .ich-bild { grid-column: 1 / -1; aspect-ratio: 1 / .78; }
+  .ich-bild::before { inset: -8% -6% -20%; background: radial-gradient(48% 46% at 50% 56%, var(--licht), transparent 72%); }
+  .ich-bild img { left: 50%; width: 84%; transform: translate(-50%, calc((1 - var(--p, 1)) * 30% - 4%)); }
   /* Projekte: großes erstes Projekt, darunter zwei Spalten */
-  .block-arbeiten { margin-top: 12px; padding-top: 56px; padding-bottom: 40px; border-radius: 22px; }
+  .block-arbeiten { margin-top: 0; padding-top: 56px; padding-bottom: 40px; border-radius: 22px; }
   .block-arbeiten .tk-kopf { margin-bottom: 24px; }
   .ticker.als-raster { overflow: visible; cursor: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; padding-block: 0; }
   .als-raster .tk-band { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 10px; padding: 0 var(--rand); transform: none !important; will-change: auto; }
