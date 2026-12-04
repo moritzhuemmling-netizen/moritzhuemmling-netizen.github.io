@@ -917,7 +917,7 @@ body::after { display: none; }
   .ich-bild::before { inset: -8% -6% -20%; background: radial-gradient(48% 46% at 50% 56%, var(--licht), transparent 72%); }
   .ich-bild img { left: 50%; width: 84%; transform: translate(-50%, calc((1 - var(--p, 1)) * 30% - 4%)); }
   /* Projekte: großes erstes Projekt, darunter zwei Spalten */
-  .block-arbeiten { margin-top: 0; padding-top: 56px; padding-bottom: 40px; border-radius: 22px; }
+  .block-arbeiten { margin-top: 0; padding-top: 92px; padding-bottom: 40px; border-radius: 22px; }
   .block-arbeiten .tk-kopf { margin-bottom: 24px; }
   .ticker.als-raster { overflow: visible; cursor: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; padding-block: 0; }
   .als-raster .tk-band { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 10px; padding: 0 var(--rand); transform: none !important; will-change: auto; }

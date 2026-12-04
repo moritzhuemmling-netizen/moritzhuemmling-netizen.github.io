@@ -57,11 +57,12 @@
   const kopf = $("[data-kopf]");
   const html = document.documentElement;
   if (kopf) {
-    let letztes = scrollY, wartet = false;
+    let letztes = scrollY, wartet = false, sprungBis = 0;
     const pruefen = () => {
       const y = scrollY;
       kopf.classList.toggle("kompakt", y > 120);
-      if (!html.classList.contains("menue-offen")) {
+      if (performance.now() < sprungBis) kopf.classList.remove("versteckt");   // beim Sprung über die Navigation bleibt die Kopfzeile stehen
+      else if (!html.classList.contains("menue-offen")) {
         if (y > 600 && y > letztes + 4 && !$(".lb[open]")) kopf.classList.add("versteckt");
         else if (y < letztes - 4 || y <= 600) kopf.classList.remove("versteckt");
       }
@@ -119,6 +120,44 @@
       $$("[data-menue-link]", panel).forEach((l) => l.addEventListener("click", () => setzen(false)));
       addEventListener("keydown", (ev) => { if (ev.key === "Escape" && html.classList.contains("menue-offen")) { setzen(false); knopf.focus(); } });
       matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setzen(false); });
+    }
+
+    // Sprünge zu Abschnitten (#arbeiten, #ueber, #kontakt …): Überschrift landet genau unter der Kopfzeile
+    const ruhigScroll = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sprungZiel = (el) => {
+      const karte = el.classList.contains("block-arbeiten");   // die dunkle Projekt-Bühne
+      const anker = karte ? el : (el.querySelector(".block-titel") || el);
+      const cs = getComputedStyle(kopf);
+      const kopfUnten = parseFloat(cs.top) + kopf.offsetHeight;
+      const luft = Math.round(Math.min(48, Math.max(26, innerWidth * 0.028)));
+      // Bühne füllt den Bildschirm ab der Oberkante (Kapsel schwebt darüber), Textabschnitte: Überschrift mit Luft unter der Kapsel
+      const y = anker.getBoundingClientRect().top + scrollY - (karte ? 0 : kopfUnten + luft);
+      return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+    };
+    const springen = (el, sanft) => {
+      sprungBis = performance.now() + 1600;
+      kopf.classList.remove("versteckt");
+      scrollTo({ top: sprungZiel(el), behavior: sanft && !ruhigScroll ? "smooth" : "auto" });
+      // Bilder können beim Scrollen nachladen und das Ziel verschieben: am Ende einmal nachjustieren
+      const nach = () => { const y = sprungZiel(el); if (Math.abs(y - scrollY) > 2) scrollTo({ top: y, behavior: "auto" }); sprungBis = performance.now() + 300; };
+      if ("onscrollend" in window) addEventListener("scrollend", nach, { once: true }); else setTimeout(nach, 900);
+    };
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest && ev.target.closest('a[href*="#"]');
+      if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      const url = new URL(a.href, location.href);
+      if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "") || !url.hash) return;
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      ev.preventDefault();
+      if (html.classList.contains("menue-offen") && knopf) knopf.click();
+      history.pushState(null, "", url.hash);
+      requestAnimationFrame(() => springen(el, true));
+    });
+    // Ankunft mit #abschnitt (z. B. „← Alle Projekte“ von einer Projektseite)
+    if (location.hash.length > 1) {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) addEventListener("load", () => setTimeout(() => springen(el, false), 60), { once: true });
     }
   }
 
